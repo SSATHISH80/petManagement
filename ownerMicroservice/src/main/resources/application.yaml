@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: ownerMicroservice
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    url: jdbc:mysql://localhost:3306/KaizenDB
+    password: '#beMYSQL@24/7>'
+  jpa:
+    show-sql: 'true'
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8081
