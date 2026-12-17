@@ -6,6 +6,8 @@ import com.satz.common.entity.Owner;
 import com.satz.common.exception.OwnerNotFoundException;
 import com.satz.common.mapper.OwnerMapper;
 import com.satz.ownermicroservice.repository.OwnerRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +40,8 @@ public class OwnerServiceImpl implements OwnerService {
                 .orElseThrow(() -> new OwnerNotFoundException(String.format(ownerNotFound, ownerId)));
     }
 
+    @CircuitBreaker(name = "petcb" ,fallbackMethod = "nometh")
+    @Retry(name = "checkagain ")
     @Override
     public void updatePetDetails(int ownerId, String petName) throws OwnerNotFoundException {
         Owner owner = ownerRepository.findById(ownerId)

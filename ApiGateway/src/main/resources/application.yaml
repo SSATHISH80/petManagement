@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ApiGateway
+server:
+  port: 8888
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    prefer-ip-address: 'true'
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes[0]:
+            id: petistaan-ownerms
+            predicates[1]: After=2026-03-04T20:00:00+05:30[Asia/Kolkata]
+            predicates[0]: Path=/petistaan/owners/**
+            filters[0]: StripPrefix=1
+            uri: lb://petistaan-ownerms

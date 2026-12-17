@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: configServer
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/SSATHISH80/MY_SITE
+          clone-on-start: true
+          default-label: main
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    url: jdbc:mysql://localhost:3306/KaizenDB
+    password: '#beMYSQL@24/7>'
+server:
+  port: 8084

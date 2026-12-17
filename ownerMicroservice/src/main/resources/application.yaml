@@ -10,6 +10,26 @@ spring:
     show-sql: 'true'
     hibernate:
       ddl-auto: update
-
 server:
   port: 8081
+resilience4j:
+  retry:
+    instances:
+      checkagain.max-attempts: 3
+      checkagain.exponential-max-wait-duration:
+        seconds: 1
+      checkagain.wait-duration:
+        seconds: 1
+
+  circuitbreaker:
+    instances:
+      petcb.sliding-window-size: 10
+      petcb.minimum-number-of-calls: 4
+      petcb.failure-rate-threshold: 40
+      petcb.wait-duration-in-open-state:
+        seconds: 1
+      petcb.max-wait-duration-in-half-open-state:
+        seconds: 2
+      petcb.permitted-number-of-calls-in-half-open-state: 2
+      petcm.automatic-transition-from-open-to-half-open-enabled: true
+      petcb.register-health-indicator: true
